@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Dependencies and local config
+/vendor/
+/node_modules/
+.env
+.env.*
+
+# Logs, caches, build output
+*.log
+.phpunit.result.cache
+/coverage/
+/dist/
+/build/
+
+# Local evidence / screenshots generated while testing
+/quickpos-evidence/
+/screenshots/
+*.zip
