@@ -33,7 +33,23 @@ $prefix = home_prefix();
 <header class="site-header" id="top">
   <div class="container site-header__bar">
     <a class="brand" href="<?= e($prefix) ?>#top" aria-label="QuickPOS home">
-      <span class="brand__name">QuickPOS</span>
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="9" fill="#14b8a6"/><path d="M18.2 5.5 9 18h6.2l-1.4 8.5L23 14h-6.3z" fill="#0b1f2e"/></svg>
+      </span>
+      <span class="brand__name">Quick<span>POS</span></span>
     </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="<?= e($prefix) ?>#features">Features</a></li>
+        <li><a href="<?= e($prefix) ?>#pricing">Pricing</a></li>
+        <li><a href="<?= e($prefix) ?>#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--primary btn--sm nav__cta" href="<?= e($prefix) ?>#pricing">Sign Up</a>
+    </nav>
   </div>
 </header>
