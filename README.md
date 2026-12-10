@@ -67,7 +67,7 @@ Invalid input re-displays the form with error messages and the previously entere
 php tests/run_tests.php
 ```
 
-The script prints PASS/FAIL for every check and exits with a non-zero status if any assertion fails. It covers empty name, whitespace-only name, invalid email, empty message, overlong message and valid input.
+The script prints PASS/FAIL for every check and exits with a non-zero status if any assertion fails. It has 20 checks: empty name, whitespace-only name, invalid and empty email, empty message, overlong message (1001 chars), exact limits (1000-char message, 80-char name, 1-char name), valid input, trimming and missing fields.
 
 ## How CI works
 
@@ -81,8 +81,14 @@ It runs on `ubuntu-latest` and does the following:
 1. Checks out the code (`actions/checkout@v4`).
 2. Sets up PHP 8.2 (`shivammathur/setup-php@v2`).
 3. Runs `php -l` on every `.php` file found with `find`; if any file has a syntax error the step prints it and fails.
-4. Runs `php tests/run_tests.php`; any failed assertion makes the job fail.
+4. Runs `php tests/run_tests.php`; any failed assertion makes the job fail (the script exits with code 1).
+
+The tests step still has an `if [ -f tests/run_tests.php ]` check from the first version of the workflow, when the tests were not on `main` yet. Since PR #8 the file is always there, so the step always runs the tests.
+
+Example of CI catching a problem: the first push of the tests branch had a wrong boundary test, the run failed with `19 passed, 1 failed` (https://github.com/mannan-op/QuickPOS-22/actions/runs/48596411012). It was logged as Jira bug QP-29, fixed on the same branch, and the next run passed (https://github.com/mannan-op/QuickPOS-22/actions/runs/48596778880). This failure was pushed on purpose as a demonstration for the course.
 
 ## Workflow
 
-Work is tracked in Jira (project key `QP`). Every change is made on a `feature/QP-<n>-...` or `bugfix/QP-<n>-...` branch, commit messages start with the Jira key (for example `QP-5: Add server-side email validation`), and changes reach `main` only through pull requests that the other member has reviewed and that pass CI.
+Work is tracked in Jira (project key `QP`). Every change is made on a `feature/QP-<n>-...` or `bugfix/QP-<n>-...` branch, commit messages start with the Jira key (for example `QP-5: Add server-side email validation`), and changes reach `main` only through pull requests that pass CI.
+
+Note: the plan was that each PR is reviewed by the other member. On 10 Dec Huzaifa Yaseen was not available, so his stories were reassigned to Abdul Mannan in Jira, and Abdul merged all PRs himself without a peer review. Each PR has a comment that says this.
