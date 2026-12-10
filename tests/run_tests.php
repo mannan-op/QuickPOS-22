@@ -93,6 +93,12 @@ check('all three invalid fields are reported together', array_keys($errors) === 
 $clean = contact_clean(['name' => "  Ali \n", 'email' => ' a@b.co ', 'message' => '  hi  ']);
 check('contact_clean trims every field', $clean === ['name' => 'Ali', 'email' => 'a@b.co', 'message' => 'hi']);
 
+// 14. Boundary tests for name length (QP-27)
+$errors = validate_contact(sample(['name' => str_repeat('n', 80)]));
+check('name of exactly 80 characters is accepted', $errors === []);
+$errors = validate_contact(sample(['name' => 'A']));
+check('1-character name is accepted', $errors === []);
+
 echo str_repeat('-', 40) . "\n";
 echo "{$passed} passed, {$failed} failed\n";
 
