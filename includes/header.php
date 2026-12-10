@@ -39,6 +39,9 @@ $prefix = home_prefix();
       <span class="brand__name">Quick<span>POS</span></span>
     </a>
 
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
 
     <nav class="nav" id="primary-nav" aria-label="Primary">
       <ul class="nav__list">
