@@ -97,7 +97,7 @@ check('contact_clean trims every field', $clean === ['name' => 'Ali', 'email' =>
 $errors = validate_contact(sample(['name' => str_repeat('n', 80)]));
 check('name of exactly 80 characters is accepted', $errors === []);
 $errors = validate_contact(sample(['name' => 'A']));
-check('1-character name is accepted', $errors === []);
+check('1-character name is rejected (minimum is 2)', isset($errors['name']));
 
 echo str_repeat('-', 40) . "\n";
 echo "{$passed} passed, {$failed} failed\n";
